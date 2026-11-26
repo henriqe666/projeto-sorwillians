@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="pt-BR" data-type="software">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alerta Terra | Ocorrências urbanas</title>
+<meta name="description" content="Registre problemas urbanos em Alvorada e acompanhe a situação de cada ocorrência.">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
+<meta property="og:title" content="Alerta Terra | Ocorrências urbanas">
+<meta property="og:description" content="Registre problemas urbanos em Alvorada e acompanhe a situação de cada ocorrência.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;550;600;650;700&amp;family=JetBrains+Mono:wght@600&amp;display=swap">
+<link rel="stylesheet" href="styles.css">
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<script async defer src="https://js.hcaptcha.com/1/api.js"></script>
+</head>
+<body>
+<a class="button skip" href="#conteudo">Pular para o conteúdo</a><header><div class="wrap topbar"><a class="brand" href="index.html"><span class="brand-mark"><i data-lucide="map-pin" aria-hidden="true"></i></span>Alerta Terra</a><nav aria-label="Navegação principal"><a href="#explorar">Ocorrências</a><a href="#como">Como funciona</a></nav><a class="button" href="admin.html"><i data-lucide="lock-keyhole" aria-hidden="true"></i> Administração</a></div></header>
+<main id="conteudo" tabindex="-1">
+<section class="intro" aria-labelledby="intro-title"><div class="wrap hero-grid" data-enter>
+<div class="hero-copy"><span class="kicker">Alvorada, RS</span><h1 id="intro-title">Ocorrências<br>no seu bairro</h1><p>Viu um buraco, um vazamento ou uma lâmpada apagada? Registre o problema e acompanhe a situação por aqui.</p><button class="primary" id="new"><i data-lucide="plus" aria-hidden="true"></i> Registrar ocorrência</button></div>
+<div class="map-frame" id="map-frame" tabindex="-1"><div class="map-head"><i data-lucide="map" aria-hidden="true"></i> Mapa de ocorrências</div><iframe class="map" id="map" src="https://maps.google.com/maps?q=Alvorada%20RS&amp;output=embed" title="Mapa de Alvorada, Rio Grande do Sul"></iframe><a class="map-link" href="https://maps.google.com" rel="noopener" target="_blank">Abrir Google Maps</a></div>
+</div></section>
+<section class="wrap explore" id="explorar" aria-labelledby="explore-title"><div class="stats"><div class="stat"><i data-lucide="layers"></i><small>Total de registros</small><b id="total">0</b></div><div class="stat"><i data-lucide="clock"></i><small>Pendentes</small><b id="pending">0</b></div><div class="stat"><i data-lucide="activity"></i><small>Em análise</small><b id="review">0</b></div><div class="stat"><i data-lucide="circle-check"></i><small>Resolvidos</small><b id="done">0</b></div></div><div class="sectionhead"><h2 id="explore-title">Ocorrências registradas</h2><p>Busque por rua ou filtre por categoria e status.</p></div><div class="categories"><button aria-pressed="false" data-cat="Saneamento"><i data-lucide="droplets"></i>Saneamento</button><button aria-pressed="false" data-cat="Buracos"><i data-lucide="construction"></i>Buracos</button><button aria-pressed="false" data-cat="Iluminação"><i data-lucide="lightbulb"></i>Iluminação</button><button aria-pressed="false" data-cat="Limpeza"><i data-lucide="trash-2"></i>Limpeza</button><button aria-pressed="false" data-cat="Acessibilidade"><i data-lucide="accessibility"></i>Acessibilidade</button><button aria-pressed="false" data-cat="Outros"><i data-lucide="trees"></i>Outros</button></div><div class="panel"><div class="filters"><input aria-label="Buscar" id="search" placeholder="Buscar por rua ou problema..."/><select aria-label="Categoria" id="categoryFilter"><option value="">Todas as categorias</option><option>Saneamento</option><option>Buracos</option><option>Iluminação</option><option>Limpeza</option><option>Acessibilidade</option><option>Outros</option></select><select aria-label="Status" id="statusFilter"><option value="">Todos os status</option><option>Pendente</option><option>Em análise</option><option>Resolvido</option></select></div><div id="public" aria-live="polite"></div></div></section>
+<section class="guide" id="como"><div class="wrap"><h2>Da rua à solução</h2><div class="steps"><div class="step"><i data-lucide="map-pin"></i><h3>Localize o problema</h3><p>Informe o endereço e selecione o local no Google Maps.</p></div><div class="step"><i data-lucide="camera"></i><h3>Registre a ocorrência</h3><p>Descreva o problema, escolha a categoria e, se quiser, anexe uma foto.</p></div><div class="step"><i data-lucide="list-checks"></i><h3>Acompanhe o registro</h3><p>Consulte o protocolo e as atualizações da ocorrência.</p></div></div><div class="noticebar"><i data-lucide="info"></i>Projeto demonstrativo independente. Não encaminha registros automaticamente à prefeitura. Em emergências, procure o serviço responsável.</div></div></section>
+</main>
+<footer><div class="wrap">Alerta Terra · Participação cidadã</div></footer>
+<dialog id="report" aria-labelledby="report-heading"><h2 id="report-heading">Nova ocorrência</h2><form id="form"><label for="report-title">Título</label><input maxlength="100" name="title" id="report-title" required=""/><label for="report-category">Categoria</label><select name="category" id="report-category"><option>Saneamento</option><option>Buracos</option><option>Iluminação</option><option>Limpeza</option><option>Acessibilidade</option><option>Outros</option></select><label for="report-address">Endereço completo</label><input maxlength="220" name="address" id="report-address" placeholder="Rua, número, bairro e cidade" required=""/><label for="report-map">Link do Google Maps (opcional)</label><input maxlength="1000" name="map" id="report-map" type="url"/><label for="report-urgency">Urgência percebida</label><select name="urgency" id="report-urgency"><option>Normal</option><option>Alta</option></select><label for="report-description">Descrição</label><textarea maxlength="1500" minlength="10" name="description" id="report-description" required="" rows="4"></textarea><label for="report-photo">Foto (opcional, até 1 MB)</label><input accept="image/png,image/jpeg,image/webp" name="photo" id="report-photo" type="file"/><div hidden=""><input autocomplete="off" name="website" tabindex="-1"/></div><div class="captcha-wrap"><div class="h-captcha" data-sitekey="b04a2f1e-5184-4fdc-87e4-d15e2a7c367c"></div></div><p id="error" role="alert"></p><div class="actions"><button class="primary" type="submit">Enviar ocorrência</button><button id="cancel" type="button">Cancelar</button></div></form></dialog>
+<script>
+const $=id=>document.getElementById(id), key='vivarua_clean_v2';let rows=[];try{rows=JSON.parse(localStorage.getItem(key)||'[]')}catch{}const icons=()=>window.lucide?.createIcons();function save(){localStorage.setItem(key,JSON.stringify(rows))}function node(tag,text){const n=document.createElement(tag);n.textContent=text;return n}function showAddress(address) {
+  $('map').src = 'https://maps.google.com/maps?q=' + encodeURIComponent(address) + '&output=embed';
+  $('map').title = 'Mapa: ' + address;
+  $('map-frame').focus({ preventScroll: true });
+  $('map-frame').scrollIntoView({ block: 'center' });
+}
+function render(){ document.querySelectorAll('[data-cat]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.cat === $('categoryFilter').value))); $('total').textContent=rows.length; $('pending').textContent=rows.filter(r=>r.status==='Pendente').length; $('review').textContent=rows.filter(r=>r.status==='Em análise').length; $('done').textContent=rows.filter(r=>r.status==='Resolvido').length; $('public').replaceChildren();if(!rows.length){const e=node('div','Nenhuma ocorrência registrada.');e.className='empty';$('public').append(e);}for(const r of rows){for(const target of ['public']){if(target==='public'&&(($('categoryFilter').value&&r.category!==$('categoryFilter').value)||($('statusFilter').value&&r.status!==$('statusFilter').value)||!((r.title+' '+r.address+' '+r.description).toLowerCase().includes($('search').value.toLowerCase()))))continue;const e=node('div','');e.className='entry';e.append(node('strong',r.title),node('p',r.category+' · '+r.status));e.append(node('small',(r.protocol||'Registro local')+' · '+(r.date||'')+' · Urgência: '+(r.urgency||'Normal')));if(target==='public'){e.append(node('p',r.address));const b=node('button','Localizar no mapa');b.onclick=()=>{showAddress(r.address)};e.append(b)}$(target).append(e)}}if(!$('public').children.length){const e=node('div','Nenhum resultado para os filtros selecionados.');e.className='empty';$('public').append(e)}icons()}
+async function verifyCaptcha(token, form, error) {
+  if (location.protocol === 'file:') {
+    error.textContent = 'Inicie o servidor do Alerta Terra e abra o endereço que ele mostrar no terminal.';
+    return false;
+  }
+  const submit = form.querySelector('[type="submit"]');
+  if (submit.disabled) return false;
+  submit.disabled = true;
+  try {
+    const result = await fetch('/api/verificar-hcaptcha', {
+      method: 'POST',
+      body: new URLSearchParams({ response: token }),
+      signal: AbortSignal.timeout(10000),
+    });
+    if (result.status === 204) return true;
+    if (result.status === 404 || result.status === 405) {
+      error.textContent = 'A rota de verificação do hCaptcha está ausente nesta publicação.';
+      return false;
+    }
+    error.textContent = result.status === 422
+      ? 'O hCaptcha não validou a resposta. Resolva o desafio novamente.'
+      : 'Não foi possível verificar o hCaptcha. Tente novamente.';
+    return false;
+  } catch {
+    error.textContent = 'Não foi possível conectar ao servidor de verificação.';
+    return false;
+  } finally {
+    submit.disabled = false;
+    window.hcaptcha?.reset();
+  }
+}
+$('new').onclick=()=>$('report').showModal();$('cancel').onclick=()=>$('report').close();$('form').onsubmit=async e=>{e.preventDefault();const d=new FormData(e.target),err=$('error');err.textContent='';if(d.get('website'))return;const token=window.hcaptcha?.getResponse();if(!token){err.textContent='Complete o hCaptcha.';return}if(Date.now()-Number(localStorage.getItem('vr_last')||0)<60000){err.textContent='Aguarde 60 segundos entre registros.';return}const r={title:d.get('title').trim(),category:d.get('category'),address:d.get('address').trim(),description:d.get('description').trim(),status:'Pendente',urgency:d.get('urgency'),protocol:'VR-'+Date.now().toString(36).toUpperCase(),date:new Date().toLocaleDateString('pt-BR')};if(!r.title||!r.address||r.description.length<10){err.textContent='Preencha os campos corretamente.';return}if(rows.some(x=>x.title.toLowerCase()===r.title.toLowerCase()&&x.address.toLowerCase()===r.address.toLowerCase())){err.textContent='Já existe uma ocorrência igual.';return}const f=d.get('photo');if(f.size){if(f.size>1048576||!['image/jpeg','image/png','image/webp'].includes(f.type)){err.textContent='Foto inválida ou maior que 1 MB.';return}r.photo=await new Promise(resolve=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.readAsDataURL(f)})}if (!await verifyCaptcha(token, e.target, err)) return;
+if (rows.some(x => x.title.toLowerCase() === r.title.toLowerCase() && x.address.toLowerCase() === r.address.toLowerCase())) {
+  err.textContent = 'Já existe uma ocorrência igual.';
+  return;
+}
+if (Date.now() - Number(localStorage.getItem('vr_last') || 0) < 60000) {
+  err.textContent = 'Aguarde 60 segundos entre registros.';
+  return;
+}
+rows.unshift(r);try{save();localStorage.setItem('vr_last',Date.now())}catch{rows.shift();err.textContent='Armazenamento indisponível.';return}e.target.reset();$('report').close();render();showAddress(r.address)};for(const id of ['search','categoryFilter','statusFilter'])$(id).addEventListener(id==='search'?'input':'change',render);document.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{$('categoryFilter').value=$('categoryFilter').value===b.dataset.cat?'':b.dataset.cat;render()});render();
+window.addEventListener('storage',e=>{if(e.key===key){rows=JSON.parse(e.newValue||'[]');render()}});</script>
+</body>
+</html>

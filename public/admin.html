@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="pt-BR" data-type="software">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alerta Terra | Administração</title>
+<meta name="description" content="Painel de gestão dos registros do Alerta Terra.">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
+<meta property="og:title" content="Alerta Terra | Administração">
+<meta property="og:description" content="Painel de gestão dos registros do Alerta Terra.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;550;600;650;700&amp;family=JetBrains+Mono:wght@600&amp;display=swap">
+<link rel="stylesheet" href="styles.css">
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+</head>
+<body class="admin-page">
+<a class="button skip" href="#conteudo">Pular para o conteúdo</a><header><div class="wrap topbar"><a class="brand" href="index.html"><span class="brand-mark"><i data-lucide="map-pin" aria-hidden="true"></i></span>Alerta Terra</a><nav aria-label="Navegação administrativa"><a href="index.html">Voltar ao site</a><button id="logout" hidden>Sair</button></nav></div></header>
+<main class="wrap admin-main" id="conteudo" tabindex="-1">
+<section id="login" class="login-layout" data-enter><div class="login-intro"><span class="kicker">Alerta Terra</span><h1>Painel de ocorrências</h1><p>Acompanhe os registros da comunidade e atualize o status de cada ocorrência.</p></div><div class="loginbox"><h2>Acesso administrativo</h2><form id="loginForm"><label for="user">Usuário</label><input id="user" name="user" required autocomplete="username"><label for="password">Senha</label><input id="password" name="password" type="password" required autocomplete="current-password"><p id="error" role="alert"></p><button class="primary">Entrar</button></form></div></section>
+<section id="dashboard" hidden data-enter><div class="admin-heading"><h1>Painel de ocorrências</h1><p>Consulte registros e atualize o status de cada ocorrência.</p></div><div class="adminstats" id="stats"></div><div class="panel"><div class="toolbar"><input id="search" aria-label="Pesquisar ocorrências" placeholder="Pesquisar protocolo, rua ou problema"><select id="filter" aria-label="Filtrar por status"><option value="">Todos os status</option><option>Pendente</option><option>Em análise</option><option>Resolvido</option></select></div><div id="entries"></div></div></section>
+</main>
+<footer><div class="wrap">Alerta Terra · Participação cidadã</div></footer>
+<script>
+const $=id=>document.getElementById(id),key='vivarua_clean_v2';let rows=[];function load(){try{rows=JSON.parse(localStorage.getItem(key)||'[]')}catch{rows=[]}}function save(){localStorage.setItem(key,JSON.stringify(rows));render()}function node(tag,t){const n=document.createElement(tag);n.textContent=t;return n}function render(){if($('dashboard').hidden)return;load();$('stats').replaceChildren();for(const label of ['Total','Pendente','Em análise','Resolvido']){const c=node('div','');c.className='stat';c.append(node('small',label),node('b',label==='Total'?rows.length:rows.filter(r=>r.status===label).length));$('stats').append(c)}$('entries').replaceChildren();for(const r of rows){if($('filter').value&&r.status!==$('filter').value)continue;if(![r.title,r.address,r.protocol,r.description].join(' ').toLowerCase().includes($('search').value.toLowerCase()))continue;const e=node('div','');e.className='entry';e.append(node('h2',r.title),node('small',[r.protocol,r.date,r.category,r.urgency].join(' · ')),node('p',r.address),node('p',r.description));const a=node('a','Ver no Google Maps');a.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(r.address);a.target='_blank';a.rel='noopener';e.append(a);if(r.photo){const img=document.createElement('img');img.src=r.photo;img.alt='Foto da ocorrência: '+r.title;e.append(img)}const actions=node('div','');actions.className='actions';const sel=document.createElement('select');sel.setAttribute('aria-label','Status de '+r.title);for(const v of ['Pendente','Em análise','Resolvido']){const o=node('option',v);o.selected=v===r.status;sel.append(o)}sel.onchange=()=>{r.status=sel.value;save()};const del=node('button','Excluir');del.className='danger';del.onclick=()=>{if(confirm('Excluir ocorrência?')){rows=rows.filter(x=>x!==r);save()}};actions.append(sel,del);e.append(actions);$('entries').append(e)}if(!$('entries').children.length){const empty=node('p','Nenhuma ocorrência encontrada.');empty.className='empty';$('entries').append(empty)}}function auth(ok){$('login').hidden=ok;$('dashboard').hidden=!ok;$('logout').hidden=!ok;if(ok)render()}$('loginForm').onsubmit=e=>{e.preventDefault();$('error').textContent='';const d=new FormData(e.target);if(d.get('user')==='admin'&&d.get('password')==='VivaRua@2026'){sessionStorage.setItem('vr_admin','1');e.target.reset();auth(true)}else $('error').textContent='Credenciais inválidas.'};$('logout').onclick=()=>{sessionStorage.removeItem('vr_admin');auth(false)};$('search').oninput=render;$('filter').onchange=render;window.addEventListener('storage',render);auth(sessionStorage.getItem('vr_admin')==='1');window.lucide?.createIcons();</script>
+</body>
+</html>
