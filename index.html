@@ -36,6 +36,10 @@ const $=id=>document.getElementById(id), key='vivarua_clean_v2';let rows=[];try{
 }
 function render(){ document.querySelectorAll('[data-cat]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.cat === $('categoryFilter').value))); $('total').textContent=rows.length; $('pending').textContent=rows.filter(r=>r.status==='Pendente').length; $('review').textContent=rows.filter(r=>r.status==='Em análise').length; $('done').textContent=rows.filter(r=>r.status==='Resolvido').length; $('public').replaceChildren();if(!rows.length){const e=node('div','Nenhuma ocorrência registrada.');e.className='empty';$('public').append(e);}for(const r of rows){for(const target of ['public']){if(target==='public'&&(($('categoryFilter').value&&r.category!==$('categoryFilter').value)||($('statusFilter').value&&r.status!==$('statusFilter').value)||!((r.title+' '+r.address+' '+r.description).toLowerCase().includes($('search').value.toLowerCase()))))continue;const e=node('div','');e.className='entry';e.append(node('strong',r.title),node('p',r.category+' · '+r.status));e.append(node('small',(r.protocol||'Registro local')+' · '+(r.date||'')+' · Urgência: '+(r.urgency||'Normal')));if(target==='public'){e.append(node('p',r.address));const b=node('button','Localizar no mapa');b.onclick=()=>{showAddress(r.address)};e.append(b)}$(target).append(e)}}if(!$('public').children.length){const e=node('div','Nenhum resultado para os filtros selecionados.');e.className='empty';$('public').append(e)}icons()}
 async function verifyCaptcha(token, form, error) {
+  if (location.protocol === 'file:') {
+    error.textContent = 'Inicie o servidor do Alerta Terra e abra o endereço que ele mostrar no terminal.';
+    return false;
+  }
   const submit = form.querySelector('[type="submit"]');
   if (submit.disabled) return false;
   submit.disabled = true;
@@ -46,6 +50,10 @@ async function verifyCaptcha(token, form, error) {
       signal: AbortSignal.timeout(10000),
     });
     if (result.status === 204) return true;
+    if (result.status === 404 || result.status === 405) {
+      error.textContent = 'Este endereço não tem o servidor de verificação. Abra o endereço mostrado pelo servidor do Alerta Terra.';
+      return false;
+    }
     error.textContent = result.status === 422
       ? 'O hCaptcha não validou a resposta. Resolva o desafio novamente.'
       : 'Não foi possível verificar o hCaptcha. Tente novamente.';
